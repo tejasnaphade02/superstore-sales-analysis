@@ -33,7 +33,7 @@ superstore_clean <- superstore_clean |>
   mutate(
     ship_days = as.integer(ship_date - order_date),
     order_year = year(order_date),
-    order_month = month(order_date),
+    order_month = month(order_date, label = TRUE),
     order_ym = floor_date(order_date, unit = "month"),
     profit_margin = profit / sales,
     profit_flag = factor(if_else(profit < 0, "Loss", "Profit"), levels = c("Profit", "Loss"))
