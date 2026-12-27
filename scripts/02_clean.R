@@ -7,7 +7,7 @@ library(skimr)
 
 # Import raw data
 superstore_raw <- read_csv("data/raw/superstore.csv", 
-                           locale = locale(encoding = "latin1"), 
+                           locale = locale(encoding = "windows-1252"), 
                            show_col_types = FALSE)
 
 # 1. Clean

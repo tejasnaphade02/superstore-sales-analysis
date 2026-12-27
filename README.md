@@ -33,7 +33,7 @@ reports/         Quarto report
 - [x] Phase 1 Setup
 - [x] Phase 2 Import and inspect
 - [x] Phase 3 Cleaning
-- [ ] Phase 4 Wrangling
+- [x] Phase 4 Wrangling
 - [ ] Phase 5 EDA and visualization
 - [ ] Phase 6 Statistical tests
 - [ ] Phase 7 Regression and classification
