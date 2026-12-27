@@ -51,7 +51,7 @@ sum(is.infinite(superstore_clean$profit_margin))
 # Product ID vs Product Name mismatch
 superstore_clean |> 
   distinct(product_id, product_name) |> 
-  count(product_name, sort = TRUE) |> 
+  count(product_id, sort = TRUE) |> 
   filter(n > 1)
 
 # Quick answers

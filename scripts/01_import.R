@@ -6,7 +6,7 @@ library(janitor)
 library(skimr)
 
 # Import raw data
-superstore_raw <- read_csv("data/raw/superstore.csv", locale = locale(encoding = "latin1"))
+superstore_raw <- read_csv("data/raw/superstore.csv", locale = locale(encoding = "windows-1252"))
 
 # 1. Structure: column names, types, sample values
 glimpse(superstore_raw)
@@ -18,7 +18,7 @@ head(superstore_raw)
 skim(superstore_raw)
 
 # 4. Duplicate rows
-sum(duplicated(superstore_raw))
+sum(duplicated(select(superstore_raw, - `Row ID`)))
 
 # 5. Numeric summary
 superstore_raw |> 
