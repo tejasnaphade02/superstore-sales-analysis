@@ -101,10 +101,10 @@ discount_band <- superstore |>
   group_by(discount_band) |> 
   summarise(
     rows = n(),
+    loss_rate = mean(profit < 0),
     sales = sum(sales),
     profit = sum(profit),
     margin = profit / sales,
-    loss_rate = mean(profit < 0),
     .groups = "drop"
   )
 
