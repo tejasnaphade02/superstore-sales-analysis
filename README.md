@@ -42,4 +42,7 @@ reports/         Quarto report
 - [ ] Phase 10 Report and dashboard
 
 ## Key findings
-Added after analysis completes.
+- Sales are lowest early each year and high in September, November and December, with the biggest peaks in 2016 and 2017.
+- Copiers, Phones and Accessories earn the most profit, while Tables (about -$17,700), Bookcases and Supplies lose money.
+- Losses are strongly linked to discounts: none with no discount, 13.8% of lines up to 20%, 90.2% from there to 40%, and 100% above 40%.
+- Furniture earns far less than the other categories in every region, and Central Furniture is the only loss-making combination (-$2,871).
