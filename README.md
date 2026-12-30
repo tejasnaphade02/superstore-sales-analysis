@@ -13,6 +13,7 @@ regression, classification, time series forecast, customer segmentation, dashboa
 ## Dataset
 Sample Superstore: 9,994 order lines, 21 columns, orders 2014-2017.
 Source: Kaggle, `vivek468/superstore-dataset-final`.
+Row IDs 3406 and 3407 are identical apart from the ID. Both are kept.
 
 ## Project structure
 ```
