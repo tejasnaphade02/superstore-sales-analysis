@@ -35,7 +35,7 @@ reports/         Quarto report
 - [x] Phase 2 Import and inspect
 - [x] Phase 3 Cleaning
 - [x] Phase 4 Wrangling
-- [ ] Phase 5 EDA and visualization
+- [x] Phase 5 EDA and visualization
 - [ ] Phase 6 Statistical tests
 - [ ] Phase 7 Regression and classification
 - [ ] Phase 8 Time series forecast
@@ -47,3 +47,6 @@ reports/         Quarto report
 - Copiers, Phones and Accessories earn the most profit, while Tables (about -$17,700), Bookcases and Supplies lose money.
 - Losses are strongly linked to discounts: none with no discount, 13.8% of lines up to 20%, 90.2% from there to 40%, and 100% above 40%.
 - Furniture earns far less than the other categories in every region, and Central Furniture is the only loss-making combination (-$2,871).
+- Ten states lose money, led by Texas (about -$25,700), Ohio and Pennsylvania, while California and New York earn the most.
+- Sales are less concentrated than the 80/20 rule suggests: the top 20% of customers bring about 48% of sales, and it takes half of all customers to reach 80%.
+- The median profit margin is positive at discounts up to 20% and negative from 30% upwards.

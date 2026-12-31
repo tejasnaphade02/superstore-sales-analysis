@@ -61,3 +61,53 @@ for(name in names(plots)) {
   ggsave(file.path("outputs/figures", paste0(name, ".png")), plots[[name]],
          width = 8, height = 5, dpi = 150, bg = "white")
 }
+
+# State profit: 10 best and 10 worst -------------------------------------------
+state_profit <- read_csv("outputs/tables/state.csv", show_col_types = FALSE)
+
+top_bottom <- bind_rows(
+  slice_max(.data = state_profit, order_by = profit, n = 10),
+  slice_min(.data = state_profit, order_by = profit, n = 10)
+)
+
+p5 <- ggplot(top_bottom, aes(profit, reorder(state, profit), fill = profit >= 0)) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_manual(values = c("TRUE" = "steelblue", "FALSE" = "firebrick")) +
+  scale_x_continuous(labels = label_dollar()) +
+  labs(title = "10 most and 10 least profitable states", x = "Profit", y = "State")
+
+# Customer concentration -------------------------------------------------------
+pareto <- readRDS("data/clean/rfm.rds") |> 
+  arrange(desc(monetary)) |> 
+  mutate(
+    customer_share = row_number() / n(),
+    sales_share = cumsum(monetary) / sum(monetary)
+    )
+
+p6 <- ggplot(data = pareto, mapping = aes(x = customer_share, y = sales_share)) + 
+  geom_line(linewidth = 1) + 
+  geom_hline(yintercept = 0.8, linetype = "dashed") + 
+  geom_vline(xintercept = 0.2, linetype = "dashed") + 
+  scale_x_continuous(labels = label_percent()) + 
+  scale_y_continuous(labels = label_percent()) + 
+  labs(title = "Share of sales by share of customers",
+       subtitle = "Dashed lines mark the 80/20 rule",
+       x = "Customers, biggest spenders first",
+       y = "Share of sales")
+
+# Profit margin by discount ----------------------------------------------------
+p7 <- ggplot(superstore, aes(x = factor(discount), y = profit_margin)) + 
+  geom_boxplot(outlier.size = 0.5) + 
+  geom_hline(yintercept = 0, linetype = "dashed", colour = "firebrick") + 
+  scale_x_discrete(labels = function(x) percent(as.numeric(x), accuracy = 1)) + 
+  scale_y_continuous(labels = label_percent()) + 
+  labs(title = "Profit margin by Discount Level", x = "Discount", y = "Profit Margin")
+
+# Show and save new plots ------------------------------------------------------
+more_plots <- list(state_profit = p5, customer_pareto = p6, discount_margin = p7)
+
+for (name in names(more_plots)) {
+  print(more_plots[[name]])
+  ggsave(file.path("outputs/figures", paste0(name, ".png")), more_plots[[name]],
+         width = 8, height = 5, dpi = 150, bg = "white")
+}
